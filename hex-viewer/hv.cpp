@@ -26,6 +26,9 @@ int main(int argc, char* argv[]) {
 
     std::vector<unsigned char> bytes((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
 
+    std::cout << "Offset" << std::setw(15) << "Hexadecimal" << std::setw(54) << "ASCII" << '\n';
+    std::cout << std::setw(76) << std::setfill('-') << '\n';
+
     for (size_t i = 0; i < bytes.size(); i += 16) {
         auto start = bytes.begin() + i;
         auto end = bytes.begin() + std::min(i + 16, bytes.size());
