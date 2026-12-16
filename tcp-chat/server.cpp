@@ -23,6 +23,7 @@ int main() {
     if (serverBind == -1) {
         perror("Server Bind Error");
 
+        close(serverSocket);
         return 1;
     }
 
@@ -31,7 +32,10 @@ int main() {
     if (serverListen == -1) {
         perror("Server Listen Error");
 
+        close(serverSocket);
         return 1;
+    } else {
+        std::cout << "Waiting for connections..." << '\n';
     }
 
     int clientSocket = accept(serverSocket, nullptr, nullptr);
@@ -43,6 +47,10 @@ int main() {
     } else {
         std::cout << "Connection successful" << '\n';
     }
+
+    char buffer[1024] = {0};
+    ssize_t clientRecv = recv(clientSocket, buffer, sizeof(buffer), 0);
+    std::cout << "Message from client: " << buffer << '\n';
     
     close(clientSocket);
     close(serverSocket);
