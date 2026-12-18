@@ -52,7 +52,7 @@ int main() {
 
             close(clientSocket);
             return 1;
-        } else if (serverRecv) {
+        } else if (serverRecv > 0) {
             buffer[serverRecv] = '\0';
 
             std::cout << "Message from server: " << buffer << '\n';

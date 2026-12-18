@@ -60,7 +60,7 @@ int main() {
         close(serverSocket);
         return 1;
     } else if (clientRecv == 0) {
-        perror("Connection closed");
+        std::cout << "Client disconnected" << '\n';
 
         close(clientSocket);
         close(serverSocket);
