@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdio>
+#include <cstring>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <unistd.h>
@@ -26,6 +27,8 @@ int main() {
 
         close(clientSocket);
         return 1;
+    } else {
+        std::cout << "Message sended to server" << '\n';
     }
 
     close(clientSocket);
