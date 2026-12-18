@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdio>
+#include <cstring>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <unistd.h>
@@ -43,14 +44,45 @@ int main() {
     if (clientSocket == -1) {
         perror("Client Socket Error");
 
+        close(serverSocket);
         return 1;
     } else {
         std::cout << "Connection successful" << '\n';
     }
 
-    char buffer[1024] = {0};
-    ssize_t clientRecv = recv(clientSocket, buffer, sizeof(buffer), 0);
-    std::cout << "Message from client: " << buffer << '\n';
+    char buffer[1025] = {0};
+    ssize_t clientRecv = recv(clientSocket, buffer, sizeof(buffer) - 1, 0);
+
+    if (clientRecv == -1) {
+        perror("Receiving message from client error");
+
+        close(clientSocket);
+        close(serverSocket);
+        return 1;
+    } else if (clientRecv == 0) {
+        perror("Connection closed");
+
+        close(clientSocket);
+        close(serverSocket);
+        return 1;
+    } else if (clientRecv > 0) {
+        buffer[clientRecv] = '\0';
+
+        std::cout << "Message from client: " << buffer << '\n';
+
+        const char* testMessage = "Test server message";
+        ssize_t sendToClient = send(clientSocket, testMessage, strlen(testMessage), 0);
+
+        if (sendToClient == -1) {
+            perror("Server send Error");
+
+            close(clientSocket);
+            close(serverSocket);
+            return 1;
+        } else {
+            std::cout << "Message sended to client" << '\n';
+        }
+    }
     
     close(clientSocket);
     close(serverSocket);
