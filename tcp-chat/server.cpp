@@ -4,6 +4,7 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <unistd.h>
+#include <thread>
 
 int main() {
     int serverSocket = socket(AF_INET, SOCK_STREAM, 0);
@@ -58,14 +59,12 @@ int main() {
             perror("Receiving message from client error");
 
             close(clientSocket);
-            close(serverSocket);
-            return 1;
+            continue;
         } else if (clientRecv == 0) {
             std::cout << "Client disconnected" << '\n';
 
             close(clientSocket);
-            close(serverSocket);
-            return 1;
+            continue;
         } else if (clientRecv > 0) {
             buffer[clientRecv] = '\0';
 
@@ -78,8 +77,7 @@ int main() {
                 perror("Server send Error");
 
                 close(clientSocket);
-                close(serverSocket);
-                return 1;
+                continue;
             } else {
                 std::cout << "Message sended to client" << '\n';
             }
@@ -88,5 +86,5 @@ int main() {
         close(clientSocket);
     }
     
-    close(serverSocket);
+    // close(serverSocket);
 }
