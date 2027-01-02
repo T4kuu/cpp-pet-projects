@@ -25,7 +25,8 @@ void handleClient(int clientSocket) {
         } else if (clientRecv > 0) {
             buffer[clientRecv] = '\0';
 
-            std::cout << "Message from client: " << buffer << '\n';
+            std::cout << "Received bytes: " << clientRecv << '\n';
+            std::cout << "Received data: [" << buffer << "]" << '\n';
 
             // const char* testMessage = "Test server message";
             // ssize_t sendToClient = send(clientSocket, testMessage, strlen(testMessage), 0);

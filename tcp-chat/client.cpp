@@ -28,36 +28,45 @@ int main() {
         return 1;
     }
 
-    const char* testMessage = "Test client message";
+    const char* testMessage = "Hello\n";
+    const char* testMessage2 = "World\n";
     ssize_t sendToServer = send(clientSocket, testMessage, strlen(testMessage), 0);
+    ssize_t sendToServer2 = send(clientSocket, testMessage2, strlen(testMessage2), 0);
 
-    if (sendToServer == -1) {
+    if (sendToServer == -1 || sendToServer2) {
         perror("Client send Error");
 
         close(clientSocket);
         return 1;
-    } else {
-        std::cout << "Message sended to server" << '\n';
-
-        char buffer[1025] = {0};
-        ssize_t serverRecv = recv(clientSocket, buffer, sizeof(buffer) - 1, 0);
-
-        if (serverRecv == -1) {
-            perror("Receiving message from server error");
-
-            close(clientSocket);
-            return 1;
-        } else if (serverRecv == 0) {
-            perror("Connection closed");
-
-            close(clientSocket);
-            return 1;
-        } else if (serverRecv > 0) {
-            buffer[serverRecv] = '\0';
-
-            std::cout << "Message from server: " << buffer << '\n';
-        }
     }
+
+    // if (sendToServer == -1) {
+    //     perror("Client send Error");
+
+    //     close(clientSocket);
+    //     return 1;
+    // } else {
+    //     std::cout << "Message sended to server" << '\n';
+
+    //     char buffer[1025] = {0};
+    //     ssize_t serverRecv = recv(clientSocket, buffer, sizeof(buffer) - 1, 0);
+
+    //     if (serverRecv == -1) {
+    //         perror("Receiving message from server error");
+
+    //         close(clientSocket);
+    //         return 1;
+    //     } else if (serverRecv == 0) {
+    //         perror("Connection closed");
+
+    //         close(clientSocket);
+    //         return 1;
+    //     } else if (serverRecv > 0) {
+    //         buffer[serverRecv] = '\0';
+
+    //         std::cout << "Message from server: " << buffer << '\n';
+    //     }
+    // }
 
     close(clientSocket);
 }
